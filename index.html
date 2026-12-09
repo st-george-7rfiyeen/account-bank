@@ -20,18 +20,18 @@ body{font-family:"Tajawal",Tahoma,Arial,sans-serif;background:var(--bg);color:va
 /* ✏️ صورة الغلاف: غيّر اسم الملف church.jpg لمسار صورتك */
 .header{position:sticky;top:0;z-index:0;height:340px;display:flex;align-items:flex-end;justify-content:center;padding:20px 16px 56px;
   background:linear-gradient(to top,rgba(8,12,24,.78),rgba(8,12,24,.15) 65%),url("church.jpg") center/cover no-repeat,#16213E;color:#fff;text-align:center}
-.hero-text{max-width:520px;width:100%;padding:16px 18px 14px;border-radius:18px;background:rgba(8,12,24,.28);
-  -webkit-backdrop-filter:blur(5px) brightness(.8);backdrop-filter:blur(5px) brightness(.8);border:1px solid rgba(255,255,255,.28);
-  text-shadow:0 1px 3px rgba(0,0,0,.85),0 2px 14px rgba(0,0,0,.7)}
+.hero-text{max-width:520px;width:100%;padding:16px 18px 14px;border-radius:18px;background:rgba(8,12,24,.10);
+  -webkit-backdrop-filter:blur(1.5px) brightness(.92);backdrop-filter:blur(1.5px) brightness(.92);border:1px solid rgba(255,255,255,.32);
+  text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.65)}
 /* ✏️ فونت اسم الكنيسة */
 h1{font-family:"Aref Ruqaa","Reem Kufi",serif;font-size:clamp(32px,8vw,46px);margin:0 0 4px;font-weight:700;line-height:1.35}
 .hero-text p{margin:0 auto;font-size:14.5px;color:#F1F3FA}
-.patron{display:inline-block;max-width:100%;margin-top:10px;padding:3px 16px;font-size:13px;font-weight:500;color:#F3D99A;
+.patron{display:inline-block;max-width:100%;margin:0 0 10px;padding:3px 16px;font-size:13px;font-weight:500;color:#F3D99A;
   border:1px solid rgba(243,217,154,.55);border-radius:20px}
 .sheet{position:relative;z-index:1;background:var(--bg);border-radius:26px 26px 0 0;margin-top:-30px;padding:20px 0 40px;min-height:60vh}
 main{max-width:560px;margin:0 auto;padding:0 16px}
 
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);border:1px solid var(--line);padding:6px;border-radius:16px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--card);border:1px solid var(--line);padding:6px;border-radius:16px}
 .tab{font:inherit;font-weight:700;border:0;border-bottom:4px solid var(--c);background:transparent;color:var(--muted);padding:12px 6px 9px;border-radius:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .tab small{font-weight:400;font-size:12px}
 .tab[aria-selected="true"]{background:var(--c);color:#fff}
@@ -39,10 +39,17 @@ main{max-width:560px;margin:0 auto;padding:0 16px}
 
 .panel{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;margin-top:14px;padding:20px}
 .panel[hidden]{display:none}
+.panel.primary{margin-top:0;border-width:1px;border-top-width:6px;box-shadow:0 6px 24px rgba(22,33,62,.10)}
+.panel.primary .main-num .val{font-size:clamp(24px,7vw,34px)}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:20px;padding:2px 12px;margin-inline-start:8px;vertical-align:middle}
+.foreign{margin-top:34px}
+.sec{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:15px;font-weight:700;color:var(--muted)}
+.sec::before,.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-sub{text-align:center;font-size:13px;color:var(--muted);margin:0 0 12px}
 .panel h2{font-size:18px;margin:0 0 14px;color:var(--c)}
 @media (prefers-color-scheme:dark){.panel h2{filter:brightness(1.5)}}
 
-.main-num{background:var(--soft);border-color:var(--c);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.main-num{background:var(--soft);border:1px solid var(--c);border-radius:14px;padding:16px;text-align:center}
 .main-num .lbl{color:var(--muted);font-size:14px}
 .main-num .val{font-family:"Reem Kufi",monospace;font-size:clamp(22px,6vw,30px);letter-spacing:1px;direction:ltr;margin:4px 0 12px;word-break:break-all}
 
@@ -65,10 +72,13 @@ main{max-width:560px;margin:0 auto;padding:0 16px}
 .insta{margin-top:16px;border-radius:14px;padding:16px;background:var(--c);color:#fff}
 .insta h3{margin:0 0 4px;font-size:17px}
 .insta p{margin:0 0 12px;font-size:14px;opacity:.9}
-.insta ol{margin:8px 0 14px;padding-inline-start:22px;font-size:14.5px;line-height:1.9}
+.insta ol{margin:8px 0 0;padding-inline-start:22px;font-size:14.5px;line-height:1.9}
 .insta li::marker{font-weight:700}
 .insta .cp{width:100%;font:inherit;font-weight:700;font-size:15px;padding:11px;border-radius:10px;border:0;cursor:pointer;background:#fff;color:var(--c)}
 
+.warn{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:#FFF4D6;color:#5A3D00;border:1px solid #F0C95A;border-inline-start:6px solid #E5A100;font-weight:700;font-size:15px;line-height:1.6}
+.warn .ic{flex:none;width:26px;height:26px;border-radius:50%;background:#E5A100;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+@media (prefers-color-scheme:dark){.warn{background:#3A2E0E;color:#FFE3A0;border-color:#7A5E12;border-inline-start-color:#E5A100}}
 .note{text-align:center;color:var(--muted);font-size:13px;margin-top:16px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--card);padding:10px 20px;border-radius:30px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:10}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -87,9 +97,14 @@ main{max-width:560px;margin:0 auto;padding:0 16px}
 </header>
 
 <div class="sheet"><main>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div id="panels"></div>
-  <p class="note">يرجى التأكد من اسم المستفيد قبل إتمام التحويل.</p>
+  <div id="mainPanel"></div>
+
+  <section class="foreign" aria-labelledby="foreignTitle">
+    <h3 class="sec" id="foreignTitle">حسابات بالعملات الأجنبية</h3>
+    <p class="sec-sub">للتحويلات من خارج مصر أو بالعملة الأجنبية</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panels"></div>
+  </section>
 </main></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">تم النسخ ✓</div>
@@ -168,21 +183,14 @@ async function copyText(text, btn){
   toastTimer=setTimeout(()=>toast.classList.remove("show"),1600);
 }
 
-ACCOUNTS.forEach((acc,i)=>{
-  // tab
-  const tab=document.createElement("button");
-  tab.className="tab";tab.style.setProperty("--c",acc.color);tab.role="tab";tab.id="tab-"+i;
-  tab.setAttribute("aria-controls","panel-"+i);
-  tab.innerHTML=`${esc(acc.name)}<small>${esc(acc.sub)}</small>`;
-  tab.addEventListener("click",()=>select(i));
-  tabsEl.appendChild(tab);
-
-  // panel
+function buildPanel(acc,i,primary){
   const p=document.createElement("section");
-  p.className="panel";p.style.setProperty("--c",acc.color);p.id="panel-"+i;p.setAttribute("role","tabpanel");
-  p.setAttribute("aria-labelledby","tab-"+i);
+  p.className="panel"+(primary?" primary":"");
+  p.style.setProperty("--c",acc.color);
+  p.id="panel-"+i;
+  if(!primary){p.setAttribute("role","tabpanel");p.setAttribute("aria-labelledby","tab-"+i);}
 
-  const rows=acc.fields.map(([l,v,ltr],k)=>`
+  const rows=acc.fields.map(([l,v,ltr])=>`
     <div class="row">
       <div class="t"><div class="lbl">${esc(l)}</div><div class="val ${ltr?"ltr":""}">${esc(v)}</div></div>
       <button class="copy" data-copy="${esc(v)}">نسخ</button>
@@ -196,25 +204,40 @@ ACCOUNTS.forEach((acc,i)=>{
         <li>افتح تطبيق InstaPay واختر إرسال نقود (Send Money).</li>
         <li>اختر حساب بنكي (Bank Account) ثم الصق الرقم وأكمل التحويل.</li>
       </ol>
-      <button class="cp" data-copy="${esc(acc.number)}">نسخ رقم الحساب</button>
     </div>`:"";
 
   p.innerHTML=`
-    <h2>حساب ${esc(acc.name)}</h2>
+    <h2>حساب ${esc(acc.name)}${primary?'<span class="badge">الحساب الرئيسي</span>':""}</h2>
     <div class="main-num">
       <div class="lbl">رقم الحساب</div>
       <div class="val">${esc(acc.number)}</div>
       <button class="copy" data-copy="${esc(acc.number)}">نسخ رقم الحساب</button>
     </div>
+    <div class="warn" role="note"><span class="ic" aria-hidden="true">!</span><span>يرجى التأكد من اسم المستفيد (الكنيسة) قبل إتمام التحويل.</span></div>
     ${rows}
     <button class="all" data-all="${i}">نسخ كل بيانات الحساب</button>
     ${insta}`;
-  panelsEl.appendChild(p);
+  return p;
+}
+
+/* الحساب الأول في القائمة = الرئيسي (بدون تابه) ، والباقي تابات ثانوية */
+document.getElementById("mainPanel").appendChild(buildPanel(ACCOUNTS[0],0,true));
+
+ACCOUNTS.forEach((acc,i)=>{
+  if(i===0) return;
+  const tab=document.createElement("button");
+  tab.className="tab";tab.style.setProperty("--c",acc.color);tab.setAttribute("role","tab");tab.id="tab-"+i;
+  tab.dataset.idx=i;
+  tab.setAttribute("aria-controls","panel-"+i);
+  tab.innerHTML=`${esc(acc.name)}<small>${esc(acc.sub)}</small>`;
+  tab.addEventListener("click",()=>select(i));
+  tabsEl.appendChild(tab);
+  panelsEl.appendChild(buildPanel(acc,i,false));
 });
 
 function select(i){
-  document.querySelectorAll(".tab").forEach((t,k)=>t.setAttribute("aria-selected",k===i));
-  document.querySelectorAll(".panel").forEach((p,k)=>p.hidden=(k!==i));
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",+t.dataset.idx===i));
+  document.querySelectorAll("#panels .panel").forEach(p=>p.hidden=(p.id!=="panel-"+i));
 }
 
 document.addEventListener("click",e=>{
@@ -229,7 +252,7 @@ document.addEventListener("click",e=>{
   }
 });
 
-select(0);
+select(1);
 </script>
 </body>
 </html>
