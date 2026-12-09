@@ -46,7 +46,7 @@
             height: 220px;
             border-radius: 12px;
             overflow: hidden;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
             border: 2px solid #e5e7eb;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
         }
@@ -56,6 +56,24 @@
             object-fit: cover;
             object-position: center bottom;
             display: block;
+        }
+        .patronage-box {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+        }
+        .patronage-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 4px;
+        }
+        .purpose-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
         }
         .info-box {
             background-color: #f9fafb;
@@ -150,9 +168,12 @@
     <div class="church-image-container">
         <img src="church.jpg" alt="كنيسة الشهيد العظيم مارجرجس" class="church-image">
     </div>
-    <div class="header-subtitle">تحت رعاية نيافة الحبر الجليل الانبا مكسيموس</div>
-    <div class="header-subtitle">حساب بنكي باسم الكنيسة لقبول النذور والعشور</div>
 
+    <!-- الرعاية والغرض من الحساب -->
+    <div class="patronage-box">
+        <div class="patronage-text">تحت رعاية نيافة الحبر الجليل الأنبا مكسيموس</div>
+        <div class="purpose-text">حساب بنكي باسم الكنيسة لقبول النذور والعشور</div>
+    </div>
 
     <!-- اسم البنك -->
     <div class="info-box">
@@ -197,8 +218,8 @@
         3. اختر <b>حساب بنكي (Bank Account)</b> ثم الصق الرقم وأكمل التحويل.
     </div>
 
-    <!-- زر فتح الموقع أو التطبيق -->
-<a href="https://ipn.eg" target="_blank" class="instapay-btn">فتح تطبيق إنستاباي</a>
+    <!-- زر فتح التطبيق مباشرة -->
+    <a href="javascript:void(0)" onclick="openInstaPay()" class="instapay-btn">فتح تطبيق إنستاباي</a>
 </div>
 
 <script>
@@ -214,6 +235,23 @@
                 buttonElement.classList.remove('copied');
             }, 2000);
         });
+    }
+
+    function openInstaPay() {
+        const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+        if (/android/i.test(userAgent)) {
+            window.location.href = "intent://#Intent;scheme=instapay;package=com.egyptianbanks.instapay;S.browser_fallback_url=https%3A%2F%https://google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.egyptianbanks.instapay;end";
+        } 
+        else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+            window.location.href = "instapay://";
+            setTimeout(function() {
+                window.location.href = "https://apple.com";
+            }, 1500);
+        } 
+        else {
+            window.open("https://instapay.eg", "_blank");
+        }
     }
 </script>
 
